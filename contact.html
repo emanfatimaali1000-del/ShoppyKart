@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ShoppyKart</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght,YOPQ@100..900,300&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css"
+        integrity="sha512-ApSLB1Pd3/bZN8fWB/RG9YhN/7bd9Hkf3AGaE2mPfebjrxagjuBtx2GcgdqIlJkUzwylBo61r9Xa9NmgBI0swA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+        body {
+            font-family: "kumbh sans", sans-serif;
+        }
+
+        .navbar .nav-link,
+        .navbar .dropdown-item {
+            transition: color 0.2s ease, text-decoration 0.2s ease;
+            font-family: "kumbh sans", sans-serif;
+            font-weight: bold;
+            color: rgb(43, 45, 66);
+        }
+
+        .navbar .nav-link:hover,
+        .navbar .nav-link:focus,
+        .navbar .dropdown-item:hover,
+        .navbar .dropdown-item:focus {
+            color: #dc3545 !important;
+            text-decoration: underline;
+        }
+
+        .counter-box {
+            height: 150px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            position: relative;
+            padding-top: 55px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .counter-box .icon {
+            width: 80px;
+            height: 80px;
+            background-color: #f5223d;
+            color: white;
+
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 32px;
+
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+
+            border: 2px solid white;
+        }
+
+        .counter-box h2 {
+            font-size: 25px;
+            font-weight: 700;
+            color: #292b45;
+            margin-bottom: 15px;
+        }
+
+        .counter-box p {
+            font-size: 15px;
+            color: #777;
+            margin: 0;
+        }
+
+        .part-text p {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        .card img {
+            transition: transform 0.3s ease;
+            display: block;
+            filter: brightness(0.6);
+            width: 100%;
+        }
+
+        .part img {
+            filter: none !important;
+
+        }
+
+        .part .card {
+            border: none;
+            background: transparent;
+            position: relative;
+            overflow: visible;
+        }
+
+        .part .card img {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+            border-radius: 5px;
+            display: block;
+        }
+
+        .part .card-body {
+            width: 90%;
+            background: #fff;
+            margin: -60px auto 0;
+            position: relative;
+            z-index: 2;
+            padding: 25px;
+            border-radius: 6px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .part .card-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1f3558;
+            margin-bottom: 20px;
+        }
+
+        .part .card-text {
+            color: #555 !important;
+            font-size: 10px;
+            margin-bottom: 0;
+        }
+
+        .part .card-body .row {
+            align-items: center;
+        }
+
+        .part .card-body span {
+            display: flex !important;
+            justify-content: end;
+            gap: 10px;
+        }
+
+        .part .card-body span i {
+            color: #dc3545 !important;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .part .card-body span i:hover {
+            color: #1f3558 !important;
+        }
+
+        .form input {
+            margin: 15px;
+            background: rgb(243, 243, 243);
+            height: 10vh;
+            border: none;
+            padding-left: 2%;
+            width: 50%;
+        }
+
+        .form .clas {
+            display: flex;
+        }
+
+        @media (max-width:580px) {
+            .form input {
+                margin: 2px;
+                height: 5vh;
+
+            }
+
+        }
+        .map {
+            width: 100vw;
+            height: 60vh;
+        }
+
+
+
+
+
+        .form input:focus {
+            border: 1px solid red;
+            border-radius: 2px;
+            outline: none;
+            background-color: white;
+        }
+
+        .form .select {
+            width: 100%;
+            margin-top: 15px;
+            background: rgb(243, 243, 243);
+            height: 20vh;
+            padding-left: 2%;
+
+        }
+    </style>
+</head>
+
+<body>
+    <header id="site-header" class="fixed-top">
+        <nav class="navbar navbar-expand-lg bg-white">
+            <div class="container-fluid pe-lg-4">
+                <a class="navbar-brand" href="#">
+                    <h2><span class="text-danger">SHOPPY</span>KART</h2>
+                </a>
+                <button class="navbar-toggler btn btn-danger" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse ms-5 p-2" id="navbarSupportedContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link text-hover-danger" aria-current="page" href="home.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link " href="about.html">About</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                                Products
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="product.html">Products</a></li>
+                                <li><a class="dropdown-item" href="product-single.html">Products Single</a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li><a class="dropdown-item" href="product-cart.html">Cart Page</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                                Pages
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">Blog Page</a></li>
+                                <li><a class="dropdown-item" href="#">Blog Single</a></li>
+                                <li><a class="dropdown-item" href="#">Elements</a></li>
+                                <li><a class="dropdown-item" href="#">Error Page</a></li>
+                                <li><a class="dropdown-item" href="#">FAQs</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active text-danger" href="#">Contact</a>
+                        </li>
+                        <form class="d-flex" role="search">
+                            <button class="btn" type="submit"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: #dc3545;"></i></button>
+                        </form>
+
+                    </ul>
+                    <a href="login.html" class="btn btn-danger text-white rounded px-3 text-center mx-lg-3 mx-md-3 my-sm-2">
+                        <h6><span class="icon m-1"></span><i class="fa-solid fa-user"></i></span> Login</h6>
+                    </a>
+                    <button class="btn btn-danger text-white rounded px-3 text-center" data-bs-toggle="modal"
+                        data-bs-target="#exampleModal">
+                        <h6><span class="icon m-1"><i class="fa-solid fa-bag-shopping"></i></span>Cart</h6>
+                    </button>
+
+
+                    <span class="ic mx-lg-3 mx-md-3 fs-5"><i class="fa-regular fa-moon"></i></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <!-- Modal -->
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+
+                    <h1 class="modal-title fs-5 border-light" id="exampleModalLabel">Cart</h1>
+                    <h6 class="text-danger" id="exampleModalLabel">Your Shopping cart is empty.</h6>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="body pt-5">
+        <div class="card">
+            <img src="./banner3.jpg" alt="" class="img-fluid rounded" style="height: 50vh; object-fit: cover" ;>
+            <div class="card-img-overlay p-5 mt-5">
+                <div class="d-flex justify-content-between align-items-center text-white fw-bold">
+                    <h1>Contact Us</h1>
+                    <div class="text">
+                        <a href="home.html" class="text-danger fw-bold" style="text-decoration: none;">Home</a>
+                        <span> >> Contact Us</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="part">
+        <div class="part-text text-center mx-5 p-lg-4">
+            <h6 class="text-danger fw-bold">GET IN TOUCH</h6>
+            <h2 class=" fw-bold fs-1">Contact with our<br> support
+                during emergency!</h2>
+        </div>
+        <div class="container">
+            <div class="row mt-5">
+                <div class="card col-lg-4 border-light">
+                    <div class="body d-flex px-2">
+                        <div class="icon">
+                            <span><i class=" fa-solid fa-location-dot fa-canvas-roomy p-3 fa-2xl"
+                                    style="color: white; background-color: #f5223d;  border-radius: 50%;"></i></span>
+                        </div>
+                        <div class="text ms-3">
+                            <h5 class="fw-bold">Office Address:</h5>
+                            <p class="text-secondary">Lorem ipsum, 343 ShoppyKart, #4148 Honey street, NY - 62617.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="card col-lg-4 border-light">
+                    <div class="body d-flex px-2">
+                        <div class="icon">
+                            <span><i class="fa-solid fa-phone fa-canvas-roomy p-3 fa-2xl"
+                                    style="color: white; background-color: #f5223d; border-radius: 50%;"></i></span>
+                        </div>
+                        <div class="text ms-3">
+                            <h5 class="fw-bold">Call For Help:</h5>
+                            <p class="text-secondary">+1(21) 234 557 4567<br>
+
+                                +1(21) 234 557 4568
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card col-lg-4 border-light">
+                    <div class="body d-flex px-2">
+                        <div class="icon">
+                            <span><i class="fa-regular fa-envelope fa-canvas-roomy p-3 fa-2xl"
+                                    style="color: white; background-color: #f5223d; border-radius: 50%;"></i></span>
+                        </div>
+                        <div class="text ms-3">
+                            <h5 class="fw-bold">Mail Us:</h5>
+                            <p class="text-secondary">support@mail.com<br>
+                                contact@mail.com
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card border-light col-12 mt-5 mb-5">
+                <div class="form ms-lg-3">
+                    <div class="clas">
+                        <input type="text" placeholder="Your Name*">
+                        <input type="text" placeholder="Your Email*">
+                    </div>
+                    <div class="clas">
+                        <input type="text" placeholder="Enter Your Phone Number*">
+                        <input type="text" placeholder="Subject*">
+                    </div>
+                    <div class="select">
+                        <input type="text" placeholder="Type Your Message here">
+                    </div>
+                </div>
+                <a href="products.html" class="btn btn-style btn-danger fw-bold mb-lg-5 mt-sm-5 mt-4 p-3 ms-auto">Send
+                    Message
+                </a>
+            </div>
+
+
+        </div>
+    <section class="container-fluid my-5">
+        <div class="row">
+            <div class="col-lg-12">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d158858.182370726!2d-0.10159865000000001!3d51.52864165!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47d8a00baf21de75%3A0x52963a5addd52a99!2sLondon%2C%20UK!5e0!3m2!1sen!2s!4v1785743212117!5m2!1sen!2s" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin">
+                </iframe>
+            </div>
+        </div>
+    </section>
+    </div>
+    <footer class="container-fluid bg-black mt-lg-5">
+        <div class="foot ms-md-5">
+            <div class="heading pt-5">
+                <h2 class="text-white ms-3 pt-md-5">Special Offer All Branded Sandals<br> are Flat 50% Discount</h2>
+
+                <div class="row mt-5 ms-2">
+                    <div class="col-lg-3 col-md-6 pe-lg-5">
+                        <h4 class="text-white fw-bold my-lg-3">USeful Links</h4>
+                        <div class="footer-lists">
+                            <div class="footers-item text-secondary">
+                                <p>Home</p>
+                                <p>About</p>
+                                <p>Blogs</p>
+                                <p>Contact</p>
+                                <p>Support</p>
+                                <p>News & Media</p>
+                                <p>Careers</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 pe-lg-5">
+                        <h4 class="text-white fw-bold my-lg-3">Information</h4>
+                        <div class="footer-lists">
+                            <div class="footers-item text-secondary">
+                                <p>Terms & Conditions></p>
+                                <p>Delivery Terms</p>
+                                <p>Order Tracking</p>
+                                <p>Returns Policy</p>
+                                <p>Privacy Policy</p>
+                                <p>FAQ</p>
+                                <p>The Shop</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 pe-lg-5">
+                        <h4 class="text-white fw-bold my-lg-3">Address</h4>
+                        <div class="footer-lists">
+                            <div class="footers-item text-secondary">
+                                <p>London, UK</p>
+                                <p>998 13h Street, Office 436</p>
+                                <p>Harlo 61466</p>
+                                <p>+(21) 255 999 8888</p>
+                                <p>[email protected]</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 pe-lg-5">
+                        <h4 class="text-white fw-bold my-lg-3 mt-2">Payment Methods</h4>
+                        <div class="footer-lists display-6">
+                            <span><i class="fa-brands fa-cc-visa" style="color: white;"></i></span>
+                            <span><i class="fa-brands fa-cc-discover" style="color: white"></i></span>
+                            <span><i class="fa-brands fa-cc-paypal" style="color:white;"></i></span>
+                            <span><i class="fa-brands fa-cc-mastercard" style="color: white;"></i></span>
+
+                            <br><span><i class="fa-brands fa-cc-stripe" style="color: white"></i></span>
+                            <span><i class="fa-brands fa-cc-amex" style="color: white"></i></span>
+                            <span><i class="fa-brands fa-cc-jcb" style="color: white;"></i></span>
+
+                        </div>
+                    </div>
+                    <div class="row my-5 pb-md-5">
+                        <p class="copy-footer-29 col-lg-9 text-secondary fs-5">© 2021 ShoppyKart. All rights
+                            reserved |
+                            Designed by Me</p>
+                        <div class="col-lg-3">
+                            <div class="-footer">
+                                <a href="#facebook" class="facebook me-2"><span><i
+                                            class="fa-brands fa-facebook-f fa-canvas-square fa-2xl rounded"
+                                            style="color: rgb(228, 230, 233); background-color: #dc3545;"></i></span></a>
+                                <a href="#twitter" class="twitter me-2"><i
+                                        class="fa-brands fa-twitter fa-canvas-square fa-2xl rounded"
+                                        style="color: rgb(228, 230, 233); background-color: #dc3545;"></i></a>
+                                <a href="#instagram" class="instagram me-2"><i
+                                        class="fa-brands fa-instagram fa-canvas-square fa-2xl rounded"
+                                        style="color: rgb(228, 230, 233); background-color: #dc3545;"></i></a>
+                                <a href="#linkd" class="linkd me-2"><i
+                                        class="fa-brands fa-linkedin-in fa-canvas-square fa-2xl rounded"
+                                        style="color: rgb(228, 230, 233); background-color: #dc3545;"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </footer>
+    <div class="btn">
+        <a href="" class="btn btn-danger" style="width: 50px; height: 50px; line-height: 45px; position: fixed; bottom: 20px; right: 20px; text-align: center;">
+            <i class="fa-solid fa-chevron-up fa-lg" style="color: white;"></i>
+        </a>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/js/all.min.js"
+        integrity="sha512-BivWm1+PupfLofQ5Ei/fNEC6Oq6IZiGO9WUm2ibWHZ33cj/qTX4zsBW/0SN9Myo4HEmINmr0wjuQE8eDL3rmng=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</body>
+
+</html

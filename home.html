@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ShoppyKart</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght,YOPQ@100..900,300&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css"
+        integrity="sha512-ApSLB1Pd3/bZN8fWB/RG9YhN/7bd9Hkf3AGaE2mPfebjrxagjuBtx2GcgdqIlJkUzwylBo61r9Xa9NmgBI0swA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        .navbar .nav-link,
+        .navbar .dropdown-item {
+            transition: color 0.2s ease, text-decoration 0.2s ease;
+            font-family: "kumbh sans", sans-serif;
+            font-weight: bold;
+            color: rgb(43, 45, 66);
+        }
+
+        .navbar .nav-link:hover,
+        .navbar .nav-link:focus,
+        .navbar .dropdown-item:hover,
+        .navbar .dropdown-item:focus {
+            color: #dc3545 !important;
+            text-decoration: underline;
+        }
+
+        .card {
+            overflow: hidden;
+        }
+
+        .card img {
+            transition: transform 0.3s ease;
+            display: block;
+            width: 100%;
+        }
+
+        .card:hover img {
+            transform: scale(1.08);
+            cursor: pointer;
+        }
+
+        .vid .card {
+            overflow: visible;
+        }
+
+        .vid .card img,
+        .vid .card:hover img {
+            transform: none !important;
+            transition: none !important;
+        }
+
+        .vid img,
+        .sectioner img,
+        .carousel-item img,
+        .card.text-bg-dark img,
+        .card.text-white .card-img {
+            filter: brightness(0.6);
+        }
+
+        .son img {
+            filter: none !important;
+        }
+
+        .son {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .son-text {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .son img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid #fff;
+        }
+
+        .son h6,
+        .son p {
+            margin: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <header id="site-header" class="fixed-top">
+        <nav class="navbar navbar-expand-lg bg-white">
+            <div class="container-fluid pe-lg-4">
+                <a class="navbar-brand" href="#">
+                    <h2><span class="text-danger">SHOPPY</span>KART</h2>
+                </a>
+                <button class="navbar-toggler btn btn-danger" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse ms-5 p-2" id="navbarSupportedContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link active text-danger" aria-current="page" href="# ">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-hover-danger " href="about.html">About</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                                Products
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="product.html">Products</a></li>
+                                <li><a class="dropdown-item" href="product-single.html">Products Single</a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li><a class="dropdown-item" href="product-cart.html">Cart Page</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                                Pages
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">Blog Page</a></li>
+                                <li><a class="dropdown-item" href="#">Blog Single</a></li>
+                                <li><a class="dropdown-item" href="#">Elements</a></li>
+                                <li><a class="dropdown-item" href="#">Error Page</a></li>
+                                <li><a class="dropdown-item" href="#">FAQs</a></li>
+
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="contact.html">Contact</a>
+                        </li>
+                        <form class="d-flex" role="search">
+                            <button class="btn" data-bs-toggle="modal" data-bs-target="#searchModal"><i
+                                    class="fa-solid fa-magnifying-glass fa-lg" style="color: #dc3545;"></i></button>
+                        </form>
+
+                    </ul>
+                    <a href="login.html"
+                        class="btn btn-danger text-white rounded px-3 text-center mx-lg-3 mx-md-3 my-sm-2">
+                        <h6><span class="icon m-1"></span><i class="fa-solid fa-user"></i></span> Login</h6>
+                    </a>
+                    <button class="btn btn-danger text-white rounded px-3 text-center" data-bs-toggle="modal"
+                        data-bs-target="#exampleModal">
+                        <h6><span class="icon m-1"><i class="fa-solid fa-bag-shopping"></i></span>Cart</h6>
+                    </button>
+
+
+                    <span class="ic mx-lg-3 mx-md-3 fs-5"><i class="fa-regular fa-moon"></i></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Modal -->
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h1 class="modal-title fs-5 border-light" id="exampleModalLabel">Cart</h1>
+                    <h6 class="text-danger" id="exampleModalLabel">Your Shopping cart is empty.</h6>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="searchModal" tabindex="-1">
+        <div class="modal-dialog modal-fullscreen">
+            <div class="modal-body">
+                <div class="search-area">
+                    <h1>Search Here</h1>
+                    <div class="search-box">
+                        <input type="text" class="form-control" placeholder="Enter Keyword here">
+                        <button>
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="carouselExampleCaptions" class="carousel slide position-relative " data-bs-ride="carousel">
+        <div class="carousel-inner text-center">
+            <div class="carousel-item active" data-bs-interval="3000">
+                <img src="./banner1.jpg" class="d-block w-100" alt="..." style="height: 80vh" ;>
+                <div class=" carousel-caption fw-bold fs-3">
+                    <h4 class="text-danger fw-bold">Up To 60% Off Now</h4>
+                    <h1 class="title-hero-19 display-2 fw-bold">Mid Season Sale 40%</h1>
+                    <p>Final Clearance: Take 20% off 'Sale Must-Haves'</p>
+                    <a href="product.html" class="btn btn-style btn-danger fw-bold mb-lg-5 mt-sm-5 mt-4 p-3">Start
+                        Shopping
+                        <i class="fas fa-arrow-right ms-lg-3 ms-2"></i></a>
+                </div>
+            </div>
+            <div class="carousel-item" data-bs-interval="3000">
+                <img src="./banner2.jpg" class=" d-block w-100" alt="..." style="height: 80vh" ;>
+                <div class=" carousel-caption fw-bold fs-3">
+                    <h4 class="text-danger fw-bold">Fall Summer Clearance</h4>
+                    <h1 class="title-hero-19 display-2 fw-bold">Enjoy The Season Sale</h1>
+                    <p>Final Clearance: Take 20% off 'Sale Must-Haves'</p>
+                    <a href="product.html" class="btn btn-style btn-danger fw-bold mb-5 mt-sm-5 mt-4 p-3">Start
+                        Shopping <i class="fas fa-arrow-right ms-lg-3 ms-2"></i></a>
+                </div>
+            </div>
+            <div class="carousel-item " data-bs-interval="3000">
+                <img src="./banner3.jpg" class="d-block w-100" alt="..." style="height: 80vh" ;>
+                <div class=" carousel-caption fw-bold fs-3">
+                    <h4 class="text-danger fw-bold">Up To 60% Off Now</h4>
+                    <h1 class="title-hero-19 display-2 fw-bold">Mid Season Sale 40%</h1>
+                    <p>Final Clearance: Take 20% off 'Sale Must-Haves'</p>
+                    <a href="product.html" class="btn btn-style btn-danger fw-bold mb-5 mt-sm-5 mt-4 p-3">Start
+                        Shopping <i class="fas fa-arrow-right ms-lg-3 ms-2"></i></a>
+                </div>
+            </div>
+            <div class="carousel-item" data-bs-interval="3000">
+                <img src="./banner4.jpg" class="d-block w-100" alt="..." style="height: 80vh" ;>
+                <div class="carousel-caption fw-bold fs-3">
+                    <h4 class="text-danger fw-bold">Fall Summer Clearance</h4>
+                    <h1 class="title-hero-19 display-2 fw-bold">Enjoy The Season Sale</h1>
+                    <p>Final Clearance: Take 20% off 'Sale Must-Haves'</p>
+                    <a href="product.html" class="btn btn-style btn-danger fw-bold mb-lg-5 mt-sm-5 mt-4 p-3">Start
+                        Shopping
+                        <i class="fas fa-arrow-right ms-lg-3 ms-2"></i></a>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions"
+            data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions"
+            data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">next</span>
+        </button>
+    </div>
+    <section class="w3free-ship text-center py-md-5 py-4 bg-secondary-subtle">
+        <h2>Free Shipping For You Till Midnight <i class="fa-solid fa-truck-fast"></i></h2>
+    </section>
+    <div class="container-fluid sectioner mt-5">
+        <div class="row mx-5">
+            <div class="col-sm-6 mb-3 mb-sm-0">
+                <div class="card">
+                    <img src="./banner5.jpg" alt="" class="img-fluid rounded">
+                    <div class="card-img-overlay">
+                        <h4 class="card-title text-white fw-bold m-lg-5">Platform Velvet <br>Sandals </h4>
+                        <a href="#" class="btn btn-outline-danger text-white fw-bold p-lg-3 ms-lg-5">Shop Now <i
+                                class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 mb-3 mb-sm-0">
+                <div class="card">
+                    <img src="./banner4.jpg" alt="" class="img-fluid rounded">
+                    <div class="card-img-overlay">
+                        <h4 class="card-title text-white fw-bold m-lg-5">Pebbled Weekend <br>Bag</h4>
+                        <a href="#" class="btn btn-outline-danger text-white fw-bold p-lg-3 ms-lg-5">Shop Now <i
+                                class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <section class="witemshny-main py-5 my-5">
+        <div class="container py-md-4 mx-4">
+            <h2 class="title-w3l fw-bold">Deals Of The Day</h2>
+        </div>
+        <div class="row mx-5">
+            <div class=" col-lg-2 col-md-4 col-sm-6 mb-3 mb-sm-0">
+                <div class="card border-light">
+                    <img src="./d1.jpg" alt="" class="rounded">
+                    <div class="card-body">
+                        <h6 class="card-title fw-bold">Min. 40% Off on Formal Wear</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-sm-6">
+                <div class="card border-light">
+                    <img src="./d2.jpg" alt="" class="rounded">
+                    <div class="card-body">
+                        <h6 class="card-title fw-bold">Min. 60% Off on Active Wear</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-sm-6">
+                <div class="card border-light">
+                    <img src="./d3.jpg" alt="" class="rounded">
+                    <div class="card-body">
+                        <h6 class="card-title fw-bold">Min. 40% Off on Shoes</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-sm-6">
+                <div class="card border-light">
+                    <img src="./d4.jpg" alt="" class="rounded">
+                    <div class="card-body">
+                        <h6 class="card-title fw-bold">Min. 50% Off on Shirts</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-sm-6" class="rounded">
+                <div class="card border-light">
+                    <img src="./d5.jpg" alt="" class="rounded">
+                    <div class="card-body">
+                        <h6 class="card-title fw-bold">Min. 50% Off on Clothing</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-sm-6">
+                <div class="card border-light">
+                    <img src="./d6.jpg" alt="" class="rounded">
+                    <div class="card-body">
+                        <h6 class="card-title fw-bold">Min. 60% Off on Sandles</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container py-md-4 mx-4">
+            <h2 class="title-w3l fw-bold">Best Discounts for You</h2>
+        </div>
+        <div class="row mx-5">
+            <div class=" col-lg-2 col-md-4 col-sm-6 mb-3 mb-sm-0">
+                <div class="card border-light">
+                    <img src="./d7.jpg" alt="" class="rounded">
+                    <div class="card-body">
+                        <h6 class="card-title fw-bold">Min. 40% Off on Swings</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-sm-6">
+                <div class="card border-light">
+                    <img src="./d8.jpg" alt="" class="rounded">
+                    <div class="card-body">
+                        <h6 class="card-title fw-bold">Min. 30% Off on Office Chairs</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-sm-6">
+                <div class="card border-light">
+                    <img src="./d9.jpg" alt="" class="rounded">
+                    <div class="card-body">
+                        <h6 class="card-title fw-bold">Min. 40% Off on Glass Mirror</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-sm-6">
+                <div class="card border-light">
+                    <img src="./d10.jpg" alt="" class="rounded">
+                    <div class="card-body">
+                        <h6 class="card-title fw-bold">Min. 50% Off on Makeup Kit</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-sm-6" class="rounded">
+                <div class="card border-light">
+                    <img src="./d11.jpg" alt="" class="rounded">
+                    <div class="card-body">
+                        <h6 class="card-title fw-bold">Min. 60% Off on Handbgs</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-sm-6">
+                <div class="card border-light">
+                    <img src="./d12.jpg" alt="" class="rounded">
+                    <div class="card-body">
+                        <h6 class="card-title fw-bold">Min. 40% Off on Perfumes</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container py-md-4 mx-4">
+            <h2 class="title-w3l fw-bold">Best Offers for You</h2>
+        </div>
+        <div class="row mx-5">
+            <div class=" col-lg-2 col-md-4 col-sm-6 mb-3 mb-sm-0">
+                <div class="card border-light">
+                    <img src="./d13.jpg" alt="" class="rounded">
+                    <div class="card-body">
+                        <h6 class="card-title fw-bold">40% Off on Kids Wea</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-sm-6">
+                <div class="card border-light">
+                    <img src="./d14.jpg" alt="" class="rounded">
+                    <div class="card-body">
+                        <h6 class="card-title fw-bold">Min. 30% Off on Face Packs</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-sm-6">
+                <div class="card border-light">
+                    <img src="./d15.jpg" alt="" class="rounded">
+                    <div class="card-body">
+                        <h6 class="card-title fw-bold">Min. 30% Off on Women Heels</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-sm-6">
+                <div class="card border-light">
+                    <img src="./d16.jpg" alt="" class="rounded">
+                    <div class="card-body">
+                        <h6 class="card-title fw-bold">Min. 40% Off on Baby Toys</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-sm-3" class="rounded">
+                <div class="card border-light">
+                    <img src="./d17.jpg" alt="" class="rounded">
+                    <div class="card-body">
+                        <h6 class="card-title fw-bold">Min. 60% Off on Herbal Products</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-sm-3">
+                <div class="card border-light">
+                    <img src="./d8.jpg" alt="" class="rounded">
+                    <div class="card-body">
+                        <h6 class="card-title fw-bold">30% Off on Office Chairs</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="vid">
+        <div class="card text-white bg-dark">
+            <img src="./banner5.jpg" class="card-img" alt="...">
+            <div class="card-img-overlay">
+                <h2 class="card-title text-center mt-lg-5 fw-bold ">Pre-Fall Collection,That mid-summer<br> craving for
+                    fall
+                    styles?</h2>
+                <div class="icon text-center mt-lg-5 display-1">
+                    <i class="fa-solid fa-circle-play fa-beat fa-lg mt-lg-5"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container py-md-4 mx-auto">
+        <h2 class="title-w3l fw-bold">Shop With Us</h2>
+        <p class="">Handpicked Favourites just for you</p>
+    </div>
+    <div class="row mx-5">
+        <div class=" col-lg-3 col-md-4 col-sm-6 mb-3 mb-sm-0">
+            <div class="card border-light">
+                <img src="./shop-1.jpg" alt="" class="rounded">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">Checkered casual shirt</h5>
+                    <span class="price"><del>$975.00</del> <span class="text-danger"> $899.99</span></span>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6">
+            <div class="card border-light">
+                <img src="./shop-2.jpg" alt="" class="rounded">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">Cotton Flared Kurta</h5>
+                    <span class="price"><del>$775.00</del> <span class="text-danger">$599.99</span></span>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6">
+            <div class="card border-light">
+                <img src="./shop-3.jpg" alt="" class="rounded">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">Men Casual Shirt</h5>
+                    <span class="price"><del>$875.00</del> <span class="text-danger"> $799.99</span></span>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6">
+            <div class="card border-light">
+                <img src="./shop-4.jpg" alt="" class="rounded">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">Blend Straight Kurta</h5>
+                    <span class="price"><del>$475.00</del> <span class="text-danger"> $399.99</span></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid vid">
+        <div class="card">
+            <img src="./banner3.jpg" class="card-img" style="height: 80vh;" alt="...">
+            <div class="card-img-overlay">
+                <div class="row mt-lg-5">
+                    <div class="col-lg-4 col-md-4 col-sm-6 mb-3 mt-lg-5 mb-sm-0">
+                        <div class="car">
+                            <div class="car-body ms-lg-4">
+                                <p class="text-danger fs-3 fw-bold">Reviews</p>
+                                <h2 class="card-title text-white">What Client Say?</h2>
+                                <p class="card-text text-secondary fs-5">Lorem ipsum dolor sit amet, consectetur
+                                    adipisicing elit. Labore
+                                    veritatis eligendi tenetur, nisi asperiores minima sint rerum distinctio esse
+                                    reprehenderit?</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-sm-6 mt-5">
+                        <div class="card mx-lg-5">
+                            <div class="card-body">
+                                <p class="card-text p-lg-2"><i class="fa-solid fa-quote-left fa-xl"
+                                        style="color: rgb(215, 26, 22);"></i> Lorem ipsum dolor sit amet consectetur
+                                    adipisicing elit. Quasi, dolorem? Officia praesentium perspiciatis aliquam nam
+                                    reiciendis fugiat quae vitae ipsa!</p>
+                            </div>
+
+                        </div>
+                        <div class="son mx-lg-5 mt-2">
+                            <img src="./team1.jpg" alt="">
+                            <div class="son-text">
+                                <h6 class="fw-bold text-white">JohnSon William</h6>
+                                <p class="text-secondary fs-5">Example City</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-sm-6 mt-5">
+                        <div class="card mx-lg-5">
+                            <div class="card-body">
+                                <p class="card-text p-lg-2"><i class="fa-solid fa-quote-left fa-xl"
+                                        style="color: rgb(215, 26, 22);"></i> Lorem ipsum dolor sit amet consectetur
+                                    adipisicing elit. Quasi, dolorem? Officia praesentium
+                                    perspiciatis aliquam nam reiciendis fugiat quae vitae ipsa!</p>
+                            </div>
+                        </div>
+                        <div class="son mx-lg-5 mt-2">
+                            <img src="./team2.jpg" alt="">
+                            <div class="son-text">
+                                <h6 class="fw-bold text-white">Alexender Sakura</h6>
+                                <p class="text-secondary fs-5">Example City</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="section py-5">
+        <div class="container py-md-5">
+            <div class="subscription text-center mx-auto">
+                <div class="new fs-1">
+                    <i class="fa-regular fa-envelope fa-2xl" style="color: rgb(215, 26, 22);"></i>
+                </div>
+                <h3 class="title my-3 fs-1 fw-bold">Get On The List</h3>
+                <p class="fs-5">Shop Exclusive Promos & SAVE 20% on Your First Order</p>
+                <form action="#" class="mb-2">
+                    <input type="email" placeholder="Your email here" required class="" style="width: 30%; height: 7vh; border-radius: 5px; border: 1px solid #ccc; padding: 0 10px;">
+                    <button class="btn btn-danger text-white rounded fw-bold text-center mx-lg-2 py-lg-2 px-3">
+                        <h6> Subscribe</h6>
+                    </button>
+                </form>
+                <p class="fs-5">By entering your email, you are accepting our <span class="text-danger">Terms of
+                        Use</span><br> and <span class="text-danger">Privacy Policy</span>.</p>
+            </div>
+        </div>
+    </div>
+    <footer class="container-fluid bg-black">
+        <div class="foot ms-md-5">
+            <div class="heading pt-5">
+                <h2 class="text-white ms-3 pt-md-5">Special Offer All Branded Sandals<br> are Flat 50% Discount</h2>
+
+                <div class="row mt-5 ms-2">
+                    <div class="col-lg-3 col-md-6 pe-lg-5">
+                        <h4 class="text-white fw-bold my-lg-3">USeful Links</h4>
+                        <div class="footer-lists">
+                            <div class="footers-item text-secondary">
+                                <p>Home</p>
+                                <p>About</p>
+                                <p>Blogs</p>
+                                <p>Contact</p>
+                                <p>Support</p>
+                                <p>News & Media</p>
+                                <p>Careers</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 pe-lg-5">
+                        <h4 class="text-white fw-bold my-lg-3">Information</h4>
+                        <div class="footer-lists">
+                            <div class="footers-item text-secondary">
+                                <p>Terms & Conditions></p>
+                                <p>Delivery Terms</p>
+                                <p>Order Tracking</p>
+                                <p>Returns Policy</p>
+                                <p>Privacy Policy</p>
+                                <p>FAQ</p>
+                                <p>The Shop</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 pe-lg-5">
+                        <h4 class="text-white fw-bold my-lg-3">Address</h4>
+                        <div class="footer-lists">
+                            <div class="footers-item text-secondary">
+                                <p>London, UK</p>
+                                <p>998 13h Street, Office 436</p>
+                                <p>Harlo 61466</p>
+                                <p>+(21) 255 999 8888</p>
+                                <p>[email protected]</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 pe-lg-5">
+                        <h4 class="text-white fw-bold my-lg-3 mt-2">Payment Methods</h4>
+                        <div class="footer-lists display-6">
+                            <span><i class="fa-brands fa-cc-visa" style="color: white;"></i></span>
+                            <span><i class="fa-brands fa-cc-discover" style="color: white"></i></span>
+                            <span><i class="fa-brands fa-cc-paypal" style="color:white;"></i></span>
+                            <span><i class="fa-brands fa-cc-mastercard" style="color: white;"></i></span>
+
+                            <br><span><i class="fa-brands fa-cc-stripe" style="color: white"></i></span>
+                            <span><i class="fa-brands fa-cc-amex" style="color: white"></i></span>
+                            <span><i class="fa-brands fa-cc-jcb" style="color: white;"></i></span>
+
+                        </div>
+                    </div>
+                    <div class="row my-5 pb-md-5">
+                        <p class="copy-footer-29 col-lg-9 text-secondary fs-5">© 2021 ShoppyKart. All rights reserved |
+                            Designed by Me</p>
+                        <div class="col-lg-3">
+                            <div class="-footer">
+                                <a href="#facebook" class="facebook me-2"><span><i
+                                            class="fa-brands fa-facebook-f fa-canvas-square fa-2xl rounded"
+                                            style="color: rgb(228, 230, 233); background-color: #dc3545;"></i></span></a>
+                                <a href="#twitter" class="twitter me-2"><i
+                                        class="fa-brands fa-twitter fa-canvas-square fa-2xl rounded"
+                                        style="color: rgb(228, 230, 233); background-color: #dc3545;"></i></a>
+                                <a href="#instagram" class="instagram me-2"><i
+                                        class="fa-brands fa-instagram fa-canvas-square fa-2xl rounded"
+                                        style="color: rgb(228, 230, 233); background-color: #dc3545;"></i></a>
+                                <a href="#linkd" class="linkd me-2"><i
+                                        class="fa-brands fa-linkedin-in fa-canvas-square fa-2xl rounded"
+                                        style="color: rgb(228, 230, 233); background-color: #dc3545;"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </footer>
+    <div class="btn">
+        <a href="" class="btn btn-danger"
+            style="width: 50px; height: 50px; line-height: 45px; position: fixed; bottom: 20px; right: 20px; text-align: center;">
+            <i class="fa-solid fa-chevron-up fa-lg" style="color: white;"></i>
+        </a>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/js/all.min.js"
+        integrity="sha512-BivWm1+PupfLofQ5Ei/fNEC6Oq6IZiGO9WUm2ibWHZ33cj/qTX4zsBW/0SN9Myo4HEmINmr0wjuQE8eDL3rmng=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</body>
+
+</html>
